@@ -1,0 +1,480 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>苏E好学 | 合伙人分配测算机制</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="page-eyebrow">
+      <span>Partner Calculator</span>
+    </div>
+    <h1 class="page-title"><img src="logo.png" alt="logo" class="page-title-logo">合伙人分配测算机制</h1>
+    <p class="page-subtitle">创始人 40%  /  销售合伙人 30%  /  市场合伙人 30%  /  营收 600–2000万</p>
+  </header>
+
+  <!-- Key Notes -->
+  <section class="key-notes">
+    <div class="key-notes-card">
+      <div class="key-notes-head">
+        <p class="key-notes-num">00 · Core Principles</p>
+        <h2 class="key-notes-title">核心原则</h2>
+        <p class="key-notes-desc">合伙人制度的三项基础规则，确保分配清晰、权责明确。</p>
+      </div>
+      <table class="key-notes-table">
+        <tr class="key-notes-row">
+          <td class="key-notes-col-label">顾问费</td>
+          <td class="key-notes-col-text">定值 <strong>180万/年</strong>，支付给创始人原公司，不随营收变化</td>
+        </tr>
+        <tr class="key-notes-row">
+          <td class="key-notes-col-label">成本比例</td>
+          <td class="key-notes-col-text">按<strong>上一财年实际营收</strong>目标做动态调整，每年年初裁定</td>
+        </tr>
+        <tr class="key-notes-row">
+          <td class="key-notes-col-label">预算制度</td>
+          <td class="key-notes-col-text"><strong>一经裁定不再参与利润分配</strong>，省下归团队，超支亦由各自承担</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="main-wrap">
+    <div class="card-grid">
+
+      <!-- 01 Revenue -->
+      <div class="card card-r1c1">
+        <div class="section-head">
+          <span class="section-num">01 · Revenue</span>
+          <h2 class="section-title">年度营收</h2>
+        </div>
+        <div class="field">
+          <label>当前营收测算</label>
+          <div class="slider-wrap">
+            <input type="range" id="rev-slider" min="600" max="2000" step="100" value="1000" oninput="onSlider(this.value)">
+            <span id="rev-display" class="rev-display">1000万</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 Equity -->
+      <div class="card card-r2c1">
+        <div class="section-head">
+          <span class="section-num">02 · Equity</span>
+          <h2 class="section-title">股权比例</h2>
+        </div>
+        <div class="field">
+          <label>创始人</label>
+          <div class="field-row"><input type="number" id="eq-founder" value="40" oninput="calc()"><span class="field-unit">%</span></div>
+        </div>
+        <div class="field">
+          <label>销售合伙人</label>
+          <div class="field-row"><input type="number" id="eq-sales" value="30" oninput="calc()"><span class="field-unit">%</span></div>
+        </div>
+        <div class="field">
+          <label>市场合伙人</label>
+          <div class="field-row"><input type="number" id="eq-market" value="30" oninput="calc()"><span class="field-unit">%</span></div>
+        </div>
+        <div class="formula-bar" id="eq-check">股权合计：100% · ✓</div>
+      </div>
+
+      <!-- 03 Costs -->
+      <div class="card card-r1c2">
+        <div class="section-head">
+          <span class="section-num">03 · Costs</span>
+          <h2 class="section-title">成本配置</h2>
+        </div>
+        <div class="cost-grid">
+          <div class="cost-group">
+            <p class="cost-group-title">动态成本</p>
+            <div class="field">
+              <label>教师成本（占营收）</label>
+              <div class="field-row"><input type="number" id="c-teacher" value="40" oninput="calc()"><span class="field-unit">%</span></div>
+            </div>
+            <div class="field">
+              <label>销售团队成本</label>
+              <div class="field-row"><input type="number" id="c-sales" value="10" step="0.5" oninput="calc()"><span class="field-unit">%</span></div>
+              <p class="field-hint">按上一财年实际营收裁定</p>
+            </div>
+            <div class="field">
+              <label>市场团队成本</label>
+              <div class="field-row"><input type="number" id="c-market" value="10" step="0.5" oninput="calc()"><span class="field-unit">%</span></div>
+              <p class="field-hint">按上一财年实际营收裁定</p>
+            </div>
+          </div>
+          <div class="cost-group fixed">
+            <p class="cost-group-title">固定成本</p>
+            <div class="field">
+              <label>固定运营成本（年）</label>
+              <div class="field-row"><input type="number" id="c-fixed" value="50" step="0.1" oninput="calc()"><span class="field-unit">万/年</span></div>
+              <p class="field-hint">房租 + 水电 + 耗材 + 行政人力等</p>
+            </div>
+            <div class="field">
+              <label>顾问费（定值）</label>
+              <div class="field-row"><input type="number" id="c-consult" value="180" oninput="calc()"><span class="field-unit">万/年</span></div>
+              <p class="field-hint">支付给创始人原公司</p>
+            </div>
+          </div>
+        </div>
+        <div class="formula-bar mt" id="cost-formula">
+          利润 = 营收 − 教师费 − 销售成本 − 市场成本 − 固定成本 − 顾问费
+        </div>
+      </div>
+
+      <!-- 04 Salary -->
+      <div class="card card-r3c1">
+        <div class="section-head">
+          <span class="section-num">04 · Salary</span>
+          <h2 class="section-title">底薪（展示用）</h2>
+        </div>
+        <div class="field">
+          <label>销售合伙人月薪</label>
+          <div class="field-row"><input type="number" id="sal-sales" value="2.5" step="0.5" oninput="calc()"><span class="field-unit">万/月</span></div>
+        </div>
+        <div class="field">
+          <label>市场合伙人月薪</label>
+          <div class="field-row"><input type="number" id="sal-market" value="2.5" step="0.5" oninput="calc()"><span class="field-unit">万/月</span></div>
+        </div>
+        <div class="formula-bar">底薪已含在各自团队成本内，<strong>不另计入利润池扣除</strong>，此处仅用于收入明细展示</div>
+      </div>
+
+      <!-- 05 Metrics -->
+      <div class="card card-r2c2">
+        <div class="section-head">
+          <span class="section-num">05 · Metrics</span>
+          <h2 class="section-title">当前营收测算结果</h2>
+        </div>
+        <div class="metric-grid" id="metric-grid"></div>
+        <div class="formula-bar" id="result-formula"></div>
+      </div>
+
+      <!-- 06 Details -->
+      <div class="card card-r3c2">
+        <div class="section-head">
+          <span class="section-num">06 · Details</span>
+          <h2 class="section-title">三方收入明细</h2>
+        </div>
+        <div id="income-cards" class="income-card-wrap"></div>
+      </div>
+
+      <!-- 07 Chart -->
+      <div class="card card-r4">
+        <div class="section-head">
+          <span class="section-num">07 · Chart</span>
+          <h2 class="section-title">三方收入趋势</h2>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="income-chart" role="img" aria-label="三方收入趋势折线图，含100万目标线">三方收入趋势</canvas>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-swatch brand"></div>创始人</div>
+          <div class="legend-item"><div class="legend-swatch sales"></div>销售合伙人</div>
+          <div class="legend-item"><div class="legend-swatch market"></div>市场合伙人</div>
+          <div class="legend-item"><div class="legend-dash"></div>100万目标线</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card full-width-table-card">
+      <div class="section-head">
+        <span class="section-num">08 · Table</span>
+        <h2 class="section-title">600~2000万自定义梯度测算</h2>
+      </div>
+      <p class="table-desc">每行销售%和市场%可单独调整，按上一财年实际营收裁定的比例</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>营收</th>
+              <th>销售%</th>
+              <th>市场%</th>
+              <th>教师费</th>
+              <th>固定+顾问</th>
+              <th>公司利润</th>
+              <th>利润率</th>
+              <th>创始人</th>
+              <th>销售合伙人</th>
+              <th>市场合伙人</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    <p class="footer-credit"><img src="logo.png" alt="logo" class="footer-logo">合伙人分配测算机制</p>
+
+  </footer>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+let currentRev = 1000;
+let incomeChart = null;
+
+function v(id){ return parseFloat(document.getElementById(id).value)||0; }
+function fmt(n){ return (Math.round(n*10)/10)+'万'; }
+function fmtPct(n){ return (Math.round(n*10)/10)+'%'; }
+
+function calcProfit(rev, salesPct, marketPct){
+  const teacher = rev * v('c-teacher')/100;
+  const sales = rev * salesPct/100;
+  const market = rev * marketPct/100;
+  const fixed = v('c-fixed');
+  const consult = v('c-consult');
+  const totalCost = teacher + sales + market + fixed + consult;
+  const profit = rev - totalCost;
+  const profitRate = profit/rev*100;
+  return { teacher, sales, market, fixed, consult, totalCost, profit, profitRate };
+}
+
+function onSlider(val){
+  currentRev = parseInt(val);
+  document.getElementById('rev-display').textContent = val+'万';
+  calc();
+}
+
+function toggle(id, btn){
+  const b = document.getElementById(id);
+  const open = !b.classList.contains('collapsed');
+  b.classList.toggle('collapsed', open);
+  btn.classList.toggle('open', !open);
+}
+
+function calc(){
+  // equity check
+  const eqSum = v('eq-founder')+v('eq-sales')+v('eq-market');
+  const eqOk = Math.abs(eqSum-100)<0.01;
+  document.getElementById('eq-check').innerHTML =
+    `股权合计：<strong>${Math.round(eqSum*10)/10}%</strong> · ${eqOk?'✓':'⚠ 请确保合计为100%'}`;
+
+  const salesPct = v('c-sales');
+  const marketPct = v('c-market');
+
+  const d = calcProfit(currentRev, salesPct, marketPct);
+
+  const founderIncome = d.profit * v('eq-founder')/100;
+  const salesIncome = v('sal-sales')*12 + d.profit * v('eq-sales')/100;
+  const marketIncome = v('sal-market')*12 + d.profit * v('eq-market')/100;
+
+  // metric grid
+  document.getElementById('metric-grid').innerHTML = `
+    <div class="metric-item">
+      <p class="metric-label">营收</p>
+      <p class="metric-value">${fmt(currentRev)}</p>
+    </div>
+    <div class="metric-item">
+      <p class="metric-label">总成本</p>
+      <p class="metric-value">${fmt(d.totalCost)}</p>
+    </div>
+    <div class="metric-item">
+      <p class="metric-label">可分配利润</p>
+      <p class="metric-value">${fmt(d.profit)}</p>
+    </div>
+  `;
+
+  document.getElementById('result-formula').innerHTML =
+    `<strong>${fmt(currentRev)}</strong> − ${fmt(d.teacher)}（教师） − ${fmt(d.sales)}（销售） − ${fmt(d.market)}（市场） − ${fmt(d.fixed)}（固定） − ${fmt(d.consult)}（顾问） = <strong>${fmt(d.profit)}</strong>`;
+
+  // income cards
+  const cards = [
+    { label:'销售合伙人', cls:'sales',
+      salary: v('sal-sales')*12, div: d.profit * v('eq-sales')/100,
+      eq: v('eq-sales'), total: salesIncome },
+    { label:'市场合伙人', cls:'market',
+      salary: v('sal-market')*12, div: d.profit * v('eq-market')/100,
+      eq: v('eq-market'), total: marketIncome },
+    { label:'创始人', cls:'founder',
+      salary: null, div: founderIncome,
+      eq: v('eq-founder'), total: founderIncome },
+  ];
+  document.getElementById('income-cards').innerHTML = cards.map(c=>`
+    <div class="income-card ${c.cls}">
+      <div class="income-card-header">${c.label}</div>
+      ${c.salary!==null?`
+      <div class="income-card-row">
+        <span class="income-card-label">底薪</span>
+        <span class="income-card-value">${fmt(c.salary)}</span>
+      </div>`:''}
+      <div class="income-card-row">
+        <span class="income-card-label">利润分红（${c.eq}%）</span>
+        <span class="income-card-value">${fmt(c.div)}</span>
+      </div>
+      ${c.label!=='创始人'?`<div class="income-card-row">
+        <span class="income-card-label">利润池</span>
+        <span class="income-card-value">${fmt(d.profit)}</span>
+      </div>`:''}
+      <div class="income-card-total">
+        <span class="income-card-total-label">总收入</span>
+        <span class="income-card-total-value">${fmt(c.total)}</span>
+      </div>
+    </div>
+  `).join('');
+
+  renderTable();
+  renderChart();
+}
+
+function getRowData(rev){
+  const salesPct = parseFloat(document.getElementById('sales-pct-'+rev).value)||0;
+  const marketPct = parseFloat(document.getElementById('market-pct-'+rev).value)||0;
+  const d = calcProfit(rev, salesPct, marketPct);
+  const founderIncome = d.profit * v('eq-founder')/100;
+  const salesIncome = v('sal-sales')*12 + d.profit * v('eq-sales')/100;
+  const marketIncome = v('sal-market')*12 + d.profit * v('eq-market')/100;
+  return { ...d, founderIncome, salesIncome, marketIncome };
+}
+
+function renderTable(){
+  const steps = [];
+  for(let r=600;r<=2000;r+=100) steps.push(r);
+
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = steps.map(rev=>{
+    // if first render, set initial sales/market pct decreasing from 12/12 at 600 to 8/8 at 2000
+    if(!document.getElementById('sales-pct-'+rev)){
+      const group = Math.floor((rev - 600) / 500);
+      const pcts = [10, 8.75, 7.5];
+      const pct = pcts[Math.min(group, 2)];
+      return `
+        <tr data-rev="${rev}">
+          <td><strong>${rev}万</strong></td>
+          <td><input type="number" id="sales-pct-${rev}" value="${pct.toFixed(1)}" step="0.5" oninput="renderTable()"></td>
+          <td><input type="number" id="market-pct-${rev}" value="${pct.toFixed(1)}" step="0.5" oninput="renderTable()"></td>
+          <td id="td-teacher-${rev}"></td>
+          <td id="td-fixed-consult-${rev}"></td>
+          <td id="td-profit-${rev}"></td>
+          <td id="td-profit-rate-${rev}"></td>
+          <td id="td-founder-${rev}"></td>
+          <td id="td-sales-${rev}"></td>
+          <td id="td-market-${rev}"></td>
+        </tr>
+      `;
+    } else {
+      return `
+        <tr data-rev="${rev}">
+          <td><strong>${rev}万</strong></td>
+          <td><input type="number" id="sales-pct-${rev}" value="${document.getElementById('sales-pct-'+rev).value}" step="0.5" oninput="renderTable()"></td>
+          <td><input type="number" id="market-pct-${rev}" value="${document.getElementById('market-pct-'+rev).value}" step="0.5" oninput="renderTable()"></td>
+          <td id="td-teacher-${rev}"></td>
+          <td id="td-fixed-consult-${rev}"></td>
+          <td id="td-profit-${rev}"></td>
+          <td id="td-profit-rate-${rev}"></td>
+          <td id="td-founder-${rev}"></td>
+          <td id="td-sales-${rev}"></td>
+          <td id="td-market-${rev}"></td>
+        </tr>
+      `;
+    }
+  }).join('');
+
+  // fill data
+  steps.forEach(rev=>{
+    const d = getRowData(rev);
+    document.getElementById('td-teacher-'+rev).textContent = (Math.round(d.teacher*10)/10);
+    document.getElementById('td-fixed-consult-'+rev).textContent = (Math.round((d.fixed+d.consult)*10)/10);
+    document.getElementById('td-profit-'+rev).textContent = (Math.round(d.profit*10)/10);
+    document.getElementById('td-profit-rate-'+rev).textContent = fmtPct(d.profitRate);
+    document.getElementById('td-founder-'+rev).textContent = (Math.round(d.founderIncome*10)/10);
+    document.getElementById('td-sales-'+rev).textContent = (Math.round(d.salesIncome*10)/10);
+    document.getElementById('td-market-'+rev).textContent = (Math.round(d.marketIncome*10)/10);
+  });
+}
+
+function renderChart(){
+  const steps = [];
+  for(let r=600;r<=2000;r+=100) steps.push(r);
+
+  const data = steps.map(rev=>getRowData(rev));
+
+  const ctx = document.getElementById('income-chart').getContext('2d');
+
+  if(incomeChart){
+    incomeChart.destroy();
+  }
+
+  incomeChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: steps.map(r=>r+'万'),
+      datasets: [
+        {
+          label: '创始人',
+          data: data.map(d=>d.founderIncome),
+          borderColor: '#1B365D',
+          backgroundColor: 'rgba(27,54,93,0.1)',
+          borderWidth: 2,
+          tension: 0.3,
+          fill: false
+        },
+        {
+          label: '销售合伙人',
+          data: data.map(d=>d.salesIncome),
+          borderColor: '#8B6914',
+          backgroundColor: 'rgba(139,105,20,0.1)',
+          borderWidth: 2,
+          tension: 0.3,
+          fill: false
+        },
+        {
+          label: '市场合伙人',
+          data: data.map(d=>d.marketIncome),
+          borderColor: '#6B8E6B',
+          backgroundColor: 'rgba(107,142,107,0.1)',
+          borderWidth: 2,
+          tension: 0.3,
+          fill: false
+        },
+        {
+          label: '100万目标线',
+          data: steps.map(()=>100),
+          borderColor: '#9a9488',
+          borderWidth: 1,
+          borderDash: [4,4],
+          pointRadius: 0,
+          fill: false
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      font: {
+        family: '"TsangerJinKai02", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif',
+        size: 14
+      },
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        x: {
+          ticks: { font: { size: 14 } }
+        },
+        y: {
+          beginAtZero: false,
+          ticks: {
+            callback: value => value + '万',
+            font: { size: 14 }
+          }
+        }
+      }
+    }
+  });
+}
+
+// init
+calc();
+</script>
+</body>
+</html>

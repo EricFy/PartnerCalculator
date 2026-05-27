@@ -1,0 +1,932 @@
+﻿/* ==================================================================
+     KAMI DESIGN SYSTEM · 合伙人收益计算器
+     暖米纸底 · 油墨蓝点缀 · 衬线层级
+     ================================================================== */
+
+@font-face {
+  font-family: "TsangerJinKai02";
+  src: url("https://cdn.jsdelivr.net/gh/AlfredoSequeworthy/TsangerJinKai02@main/TsangerJinKai02-W04.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TsangerJinKai02";
+  src: url("https://cdn.jsdelivr.net/gh/AlfredoSequeworthy/TsangerJinKai02@main/TsangerJinKai02-W05.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ── Canvas · 画布 ── */
+  --parchment:    #f5f4ed;
+  --ivory:        #faf9f5;
+  --warm-sand:    #e8e6dc;
+
+  /* ── Brand · 主调 ── */
+  --brand:        #1B365D;
+  --brand-light:  #2D5A8A;
+  --brand-tint:   #EEF2F7;
+
+  /* ── Neutrals · 中性色 ── */
+  --near-black:   #141413;
+  --dark-warm:    #3d3d3a;
+  --olive:        #504e49;
+  --stone:        #6b6a64;
+  --muted:        #9a9488;
+
+  /* ── Borders · 边框 ── */
+  --border:       #e8e6dc;
+  --border-soft:  #e5e3d8;
+  --line:         #d8d5c8;
+
+  /* ── Accents · 强调色 ── */
+  --accent-coral: #3D3D3A;
+  --accent-amber: #D4A03C;
+  --accent-teal:  #3D3D3A;
+  --accent-sage:  #6B8E6B;
+
+  /* ── Typography · 字体 ── */
+  --serif: "TsangerJinKai02", "Source Han Serif SC",
+           "Noto Serif CJK SC", "Songti SC", "STSong",
+           Georgia, serif;
+  --sans:  var(--serif);
+  --mono:  "JetBrains Mono", "SF Mono", Consolas,
+           "TsangerJinKai02", "Source Han Serif SC",
+           monospace;
+  --latin-ui: "PingFang SC", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: clamp(14px, 1.5vw, 20px);
+  -webkit-text-size-adjust: 100%;
+  line-height: 1.55;
+  letter-spacing: 0.4px;
+}
+
+body {
+  background: var(--parchment);
+  color: var(--near-black);
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.55;
+  letter-spacing: 0.35px;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+.page {
+  width: 80%;
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 88px) clamp(24px, 5vw, 64px) clamp(64px, 8vw, 120px);
+}
+
+/* ── Page Header · 页面头部 ── */
+
+.page-header {
+  padding-bottom: clamp(32px, 4vw, 48px);
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.page-eyebrow {
+  font-family: var(--serif);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  color: var(--brand);
+  margin: 0 0 12px;
+}
+
+.page-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.2;
+  letter-spacing: 0.4px;
+  margin: 0 0 14px;
+  color: var(--near-black);
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 12px);
+}
+
+.page-title-logo {
+  height: 1.5em;
+  width: auto;
+}
+
+.page-subtitle {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  letter-spacing: 0.4px;
+  color: var(--olive);
+  margin: 0;
+  max-width: 800px;
+}
+
+/* ── Key Notes · 核心原则 ── */
+
+.key-notes {
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.key-notes-card {
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: clamp(24px, 2.8vw, 36px);
+}
+
+.key-notes-head {
+  margin-bottom: 24px;
+}
+
+.key-notes-num {
+  font-family: var(--serif);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--brand);
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+}
+
+.key-notes-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.2;
+  color: var(--near-black);
+  margin: 0 0 12px;
+}
+
+.key-notes-desc {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--olive);
+  line-height: 1.55;
+  letter-spacing: 0.4px;
+  margin: 0;
+}
+
+.key-notes-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.key-notes-row {
+  border-top: 1px solid var(--border-soft);
+}
+
+.key-notes-row:first-child {
+  border-top: none;
+}
+
+.key-notes-col-label {
+  width: 180px;
+  padding: 16px 0;
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--stone);
+  vertical-align: top;
+}
+
+.key-notes-col-text {
+  padding: 16px 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--dark-warm);
+  line-height: 1.55;
+  letter-spacing: 0.4px;
+}
+
+.key-notes-col-text strong {
+  color: var(--brand);
+  font-weight: 500;
+}
+
+/* ── Footer · 页脚 ── */
+
+.page-footer {
+  margin-top: clamp(40px, 6vw, 80px);
+  padding-top: clamp(20px, 2.5vw, 32px);
+  border-top: 1px solid var(--border-soft);
+}
+
+.footer-credit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  color: var(--stone);
+  letter-spacing: 0.4px;
+  margin: 0;
+}
+
+.footer-logo {
+  height: 1.5em;
+  width: auto;
+}
+
+
+/* ── Layout · 布局 ── */
+
+.main-wrap {
+  /* 已经由 .page 处理居中 */
+}
+
+/* ── Card Grid · 卡片网格布局 ── */
+
+.card-grid > .card { width: 100%; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: clamp(300px, 36vw, 500px) 1fr;
+  grid-template-rows: auto auto auto auto;
+  grid-template-areas:
+    "rev   costs"
+    "equity metrics"
+    "salary details"
+    "chart  chart";
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: start;
+}
+
+.card-r1c1 { grid-area: rev; align-self: start; }
+.card-r2c1 { grid-area: equity; align-self: end; }
+.card-r3c1 { grid-area: salary; }
+.card-r1c2 { grid-area: costs; padding: clamp(16px, 2vw, 24px) clamp(18px, 2.2vw, 28px); align-self: start; }
+.card-r1c2 .section-head { margin-bottom: clamp(8px, 1vw, 12px); }
+.card-r1c2 .section-title { font-size: clamp(18px, 1.6vw, 24px); }
+.card-r1c2 .formula-bar { margin-top: clamp(8px, 1vw, 12px); font-size: 0.8125rem; padding: 10px 14px; }
+.card-r2c2 { grid-area: metrics; align-self: end; }
+.card-r3c2 { grid-area: details; }
+.card-r4   { grid-area: chart; }
+
+/* ── Section · 章节 ── */
+
+.section-head {
+  margin-bottom: 20px;
+}
+
+.section-num {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--brand);
+  letter-spacing: 0.4px;
+  line-height: 1;
+  margin: 0 0 6px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.25;
+  color: var(--near-black);
+  margin: 0;
+  letter-spacing: 0.4px;
+}
+
+/* ── Card · 卡片 ── */
+
+.card {
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: clamp(20px, 2.5vw, 32px);
+  box-shadow: 0 1px 3px rgba(20, 19, 19, 0.10);
+}
+
+.card + .card {
+  margin-top: 32px;
+}
+
+.card-grid .card {
+  margin-top: 0;
+}
+
+/* ── Cost Grid · 成本配置双列卡片 ── */
+
+.cost-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.cost-grid > .cost-group {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.cost-group {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 16px 14px;
+  min-width: 0;
+  max-width: none;
+  overflow: hidden;
+  position: relative;
+}
+
+.cost-group::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--brand);
+}
+
+.cost-group.fixed::before {
+  background: var(--dark-warm);
+}
+
+.cost-group .field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cost-group .field-row input[type="number"] {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+.cost-group-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--near-black);
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-soft);
+  letter-spacing: 0.4px;
+}
+
+.cost-group.fixed .cost-group-title {
+  color: var(--dark-warm);
+}
+
+.cost-group .field {
+  margin-bottom: 12px;
+}
+
+.cost-group .field:last-child {
+  margin-bottom: 0;
+}
+
+.cost-group .field label {
+  font-size: 0.8125rem;
+  margin-bottom: 6px;
+}
+
+.cost-group .field input[type="number"] {
+  font-size: 0.875rem;
+  padding: 8px 10px;
+}
+
+.cost-group .field-hint {
+  font-size: 0.6875rem;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .cost-grid { display: block !important; }
+  .cost-grid .cost-group { display: block !important; width: 100%; margin-bottom: 16px; }
+}
+/* ── Full-width Table Card · 全宽表格卡片 ── */
+.full-width-table-card { margin-top: clamp(20px, 2.5vw, 32px); }
+
+/* Full-width table: ensure single-line display */
+.full-width-table-card th { white-space: nowrap; padding: 8px 10px; }
+.full-width-table-card td { white-space: nowrap; padding: 7px 10px; }
+.full-width-table-card td strong { white-space: nowrap; }
+.full-width-table-card td input[type="number"] { width: 58px; font-size: 0.75rem; padding: 5px 6px; }
+
+
+/* ── Field · 表单字段 ── */
+
+.field {
+  margin-bottom: 22px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field label {
+  display: block;
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--olive);
+  margin-bottom: 8px;
+  letter-spacing: 0.4px;
+}
+
+.field input[type="number"],
+.field input[type="range"] {
+  width: 100%;
+}
+
+.field input[type="number"] {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--near-black);
+  letter-spacing: 0.4px;
+  transition: border-color 0.15s;
+}
+
+.field input[type="number"]:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-unit {
+  font-family: var(--latin-ui);
+  font-size: 0.875rem;
+  color: var(--stone);
+  white-space: nowrap;
+}
+
+.field-hint {
+  font-family: var(--serif);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-top: 6px;
+  letter-spacing: 0.4px;
+  line-height: 1.5;
+}
+
+/* ── Slider · 滑块 ── */
+
+.slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.slider-wrap input[type="range"] {
+  flex: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 4px;
+  background: var(--border);
+  border-radius: 999px;
+  outline: none;
+}
+
+.slider-wrap input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--brand);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(27, 54, 93, 0.20);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.slider-wrap input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.05);
+  background: var(--brand-light);
+}
+
+.slider-wrap input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--brand);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 8px rgba(27, 54, 93, 0.20);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.slider-wrap input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.05);
+  background: var(--brand-light);
+}
+
+.rev-display {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+  font-weight: 500;
+  white-space: nowrap;
+  min-width: 80px;
+  text-align: right;
+}
+
+/* ── Collapsible · 折叠面板 ── */
+
+.collapsible-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  color: var(--dark-warm);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  letter-spacing: 0.4px;
+}
+
+.collapsible-btn:hover {
+  background: var(--parchment);
+  border-color: var(--line);
+}
+
+.collapsible-btn.open {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-color: transparent;
+}
+
+.collapsible-btn .chev {
+  font-family: var(--latin-ui);
+  font-size: 0.875rem;
+  line-height: 1;
+  color: var(--stone);
+  transition: transform 0.2s;
+}
+
+.collapsible-btn.open .chev {
+  transform: rotate(180deg);
+}
+
+.collapsible-body {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  padding: 16px 14px;
+}
+
+.collapsible-body.collapsed {
+  display: none;
+}
+
+.collapsible-body .field:first-child {
+  margin-top: 0;
+}
+
+/* ── Formula Bar · 公式栏 ── */
+
+.formula-bar {
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  color: var(--olive);
+  letter-spacing: 0.4px;
+  line-height: 1.55;
+  padding: 12px 16px;
+  background: rgba(27, 54, 93, 0.07);
+  border-radius: 6px;
+  margin-top: 22px;
+}
+
+.formula-bar strong {
+  color: var(--brand);
+  font-weight: 500;
+}
+
+/* ── Metric Grid · 指标网格 ── */
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.metric-item {
+  text-align: center;
+  padding: 16px 12px;
+  background: var(--parchment);
+  border-radius: 6px;
+}
+
+.metric-label {
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  color: var(--olive);
+  margin-bottom: 8px;
+}
+
+.metric-value {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(22px, 2.2vw, 28px);
+  color: var(--near-black);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.4px;
+}
+
+/* ── Income Cards · 收入卡片 ── */
+
+.income-card-wrap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.income-card {
+  background: var(--parchment);
+  border-radius: 12px;
+  padding: 20px 18px;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.income-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--brand);
+}
+
+.income-card.sales::before { background: var(--dark-warm); }
+.income-card.market::before { background: var(--dark-warm); }
+.income-card.founder::before { background: var(--brand); }
+
+.income-card:hover {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+  transform: translateY(-1px);
+}
+
+.income-card-header {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--near-black);
+  margin-bottom: 16px;
+  letter-spacing: 0.4px;
+}
+
+.income-card.sales .income-card-header { color: var(--dark-warm); }
+.income-card.market .income-card-header { color: var(--dark-warm); }
+.income-card.founder .income-card-header { color: var(--brand); }
+
+.income-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.income-card-label {
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  color: var(--olive);
+  letter-spacing: 0.4px;
+}
+
+.income-card-value {
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  color: var(--dark-warm);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+.income-card-total {
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.income-card-total-label {
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  color: var(--stone);
+  letter-spacing: 0.4px;
+}
+
+.income-card-total-value {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(18px, 1.6vw, 22px);
+  color: var(--near-black);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1px;
+}
+
+.income-card.sales .income-card-total-value { color: var(--dark-warm); }
+.income-card.market .income-card-total-value { color: var(--dark-warm); }
+.income-card.founder .income-card-total-value { color: var(--brand); }
+
+/* ── Table · 表格 ── */
+
+.table-desc {
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  color: var(--olive);
+  margin-bottom: 12px;
+  letter-spacing: 0.4px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--parchment);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+thead {
+  background: var(--ivory);
+  border-bottom: 1px solid var(--border);
+}
+
+th, td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.4px;
+}
+
+th {
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--dark-warm);
+  letter-spacing: 0.4px;
+}
+
+td {
+  font-family: var(--serif);
+  color: var(--dark-warm);
+  font-variant-numeric: tabular-nums;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td input[type="number"] {
+  width: 72px;
+  padding: 6px 8px;
+  font-family: var(--serif);
+  font-size: 0.8125rem;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--dark-warm);
+}
+
+td input[type="number"]:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+
+/* ── Chart · 图表 ── */
+
+.chart-wrap {
+  background: var(--parchment);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 12px;
+  height: clamp(240px, 22vw, 320px);
+}
+
+.chart-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--serif);
+  font-size: 0.8125rem;
+  color: var(--olive);
+  letter-spacing: 0.4px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legend-swatch.brand { background: var(--brand); }
+.legend-swatch.sales { background: var(--dark-warm); }
+.legend-swatch.market { background: var(--dark-warm); }
+
+.legend-dash {
+  width: 24px;
+  height: 2px;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+
+/* ── Notes List · 说明列表 ── */
+
+.notes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.notes-list li {
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  color: var(--dark-warm);
+  letter-spacing: 0.4px;
+  line-height: 1.6;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.notes-list li:last-child {
+  border-bottom: none;
+}
+
+.notes-list .highlight {
+  color: var(--brand);
+  font-weight: 500;
+}
+
+/* ── Responsive · 响应式 ── */
+
+@media (max-width: 1100px) {
+  .page { padding: 64px 32px 80px; }
+  .card-grid { grid-template-columns: 1fr; grid-template-areas: auto; }
+  .page-title { font-size: 42px; }
+  .page-subtitle { font-size: 1rem; }
+  .key-notes-list { grid-template-columns: 1fr; }
+  .key-note-item:nth-child(1),
+  .key-note-item:nth-child(2) {
+    border-right: none;
+    padding-right: 0;
+  }
+  .key-note-item:nth-child(3) {
+    padding-left: 0;
+  }
+  .metric-grid { grid-template-columns: 1fr; }
+  .income-card-wrap { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .page { padding: 48px 20px 64px; }
+  .page-title { font-size: 40px; }
+}
